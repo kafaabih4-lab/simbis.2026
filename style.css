@@ -3607,20 +3607,3 @@ a.footer-contact-item:hover { color:var(--green) }
   .nav-link { padding:9px 7px; font-size:10px }
   .top-cta { display:none }
 }
- .local-data-notice {
-  width:min(1180px,90%);
-  margin:18px auto 0;
-  padding:15px 18px;
-  border:1px solid #e8c976;
-  border-radius:12px;
-  background:#fff8df;
-  color:#4b3b13;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap
-} .local-data-notice a {
-  color:var(--green-dark);
-  font-weight:800;
-  text-decoration:underline
-}
