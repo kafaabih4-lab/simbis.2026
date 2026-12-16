@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123b52" />
+  <title>AgriSea - Dari Nusantara ke Meja Anda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home" aria-label="AgriSea - beranda">
+      <img class="brand-logo" data-image-asset="logo" alt="AgriSea">
+    </a>
+    <nav class="desktop-nav" aria-label="Navigasi utama">
+      <button class="nav-link active" data-page="home">Home</button>
+      <button class="nav-link" data-page="explore">Explore</button>
+      <button class="nav-link" data-page="feed">Katalog Video</button>
+      <button class="nav-link" data-page="marketplace">Marketplace</button>
+      <button class="nav-link" data-page="auction">Lelang</button>
+      <button class="nav-link" data-page="wholesale">Grosir</button>
+      <button class="nav-link" data-page="b2b">Agen</button>
+      <button class="nav-link" data-page="cart">Cart <span class="cart-count">0</span></button>
+      <button class="nav-link" id="dashboardNavBtn" data-page="profile">Dashboard</button>
+    </nav>
+    <button class="btn btn-primary top-cta" data-page="marketplace">Jelajahi Produk ↗</button>
+    <button class="btn btn-light auth-action" id="authActionBtn" data-page="login-customer">Masuk</button>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka navigasi" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu">
+    <button data-page="home">Home</button><button data-page="explore">Explore</button>
+    <button data-page="feed">Katalog Video</button><button data-page="marketplace">Marketplace</button>
+    <button data-page="auction">Lelang Hasil Laut</button>
+    <button data-page="wholesale">Grosir</button>
+    <button data-page="b2b">Akun Agen</button>
+    <button data-page="cart">Cart</button><button data-page="profile">Profile</button>
+    <button data-page="login-customer">Login Pembeli</button><button data-page="login-seller">Login Seller</button>
+    <button data-page="login-b2b">Login Agen</button><button data-page="register-b2b">Daftar Agen</button>
+    <button data-page="login-admin">Login Admin</button>
+    <button data-page="seller">Dashboard Seller</button><button data-page="admin">Dashboard Admin</button>
+    <button id="mobileLogoutBtn" data-logout="true" hidden>Keluar</button>
+  </nav>
+
+  <main id="app">
+    <aside class="local-data-notice" role="status">
+      <strong>Penyimpanan lokal aktif.</strong>
+      <span>Akun, produk, pesanan, dan perubahan tersimpan di browser ini, tidak tersinkron ke perangkat lain. Gunakan kata sandi yang tidak dipakai di layanan lain.</span>
+    </aside>
+    <!-- HOME -->
+    <section class="page active" id="page-home">
+      <div class="container">
+        <section class="hero">
+          <div class="hero-content">
+            <span class="hero-kicker">✦ EKOSISTEM PANGAN NUSANTARA</span>
+            <h1>Belanja Sambil<br> Menemukan<em> Inspirasi Anda.</em></h1>
+            <p>Temukan hasil laut dan pertanian berkualitas langsung dari petani, nelayan, dan supplier terpercaya. Belanja lebih dekat dengan sumbernya.</p>
+            <div class="hero-actions">
+              <button class="btn btn-green" data-page="marketplace">Mulai Belanja <span>→</span></button>
+              <button class="btn btn-glass" data-page="auction">⚓ Ikuti Lelang</button>
+            </div>
+            <div class="hero-proof"><span>✓ Supplier lokal</span><span>✓ Produk pilihan</span><span>✓ Cerita dari sumbernya</span></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading"><div><p class="eyebrow">PILIH KEBUTUHANMU</p><h2>Jelajahi Kategori</h2><p class="muted">Temukan bahan terbaik untuk dapur dan bisnismu.</p></div><button class="text-button" data-page="marketplace">Semua kategori ↗</button></div>
+          <div class="category-grid">
+            <button class="category-card" data-category="Hasil Laut"><span class="category-emoji">🐟</span><strong>Hasil Laut</strong><small>Segar dari pesisir</small></button>
+            <button class="category-card" data-category="Sayuran"><span class="category-emoji">🥬</span><strong>Sayuran</strong><small>Panen pilihan petani</small></button>
+            <button class="category-card" data-category="Buah"><span class="category-emoji">🥑</span><strong>Buah-buahan</strong><small>Manis alami Nusantara</small></button>
+            <button class="category-card" data-category="Bahan Pokok"><span class="category-emoji">🌾</span><strong>Bahan Pokok</strong><small>Kebutuhan dapur</small></button>
+            <button class="category-card" data-category="Rempah"><span class="category-emoji">🌶️</span><strong>Rempah</strong><small>Aroma khas Indonesia</small></button>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading"><div><p class="eyebrow">PILIHAN HARI INI</p><h2>Produk Pilihan</h2><p class="muted">Produk segar dari supplier lokal.</p></div><button class="text-button" data-page="marketplace">Lihat marketplace ↗</button></div>
+          <div class="product-grid" id="homeProducts"></div>
+        </section>
+
+        <section class="home-video-section" id="homeVideoFeed" aria-labelledby="homeVideoTitle">
+          <div class="section-heading home-video-heading">
+            <div><p class="eyebrow">CERITA DARI SUMBERNYA</p><h2 id="homeVideoTitle">Katalog Video AgriSea</h2><p class="muted">Pilih klasifikasi untuk menemukan video sesuai minatmu.</p></div>
+            <button class="btn btn-green video-upload-trigger" id="openVideoUploadBtn" type="button">＋ Unggah Resep / Review</button>
+          </div>
+          <div class="video-category-filters" id="videoCategoryFilters" aria-label="Klasifikasi video"></div>
+          <div class="video-catalog-grid" id="videoCatalog" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- EXPLORE -->
+    <section class="page" id="page-explore">
+      <div class="container">
+        <div class="page-heading"><p class="eyebrow">TEMUKAN INSPIRASI</p><h1>Explore AgriSea</h1><p>Jelajahi cerita supplier, resep, dan produk pilihan komunitas.</p></div>
+        <div class="explore-feature">
+          <div><span class="hero-kicker">AGRISEA COMMUNITY</span><h2>Dari hasil panen menjadi cerita.</h2><p>Kenali orang-orang di balik bahan pangan yang sampai ke meja makanmu.</p><button class="btn btn-green" data-page="feed">Tonton Video →</button></div>
+          <div class="explore-feature-art">🌱 🐟 🥬</div>
+        </div>
+        <section class="daily-recipe-section" aria-labelledby="dailyRecipeTitle">
+          <div class="section-heading recipe-heading">
+            <div><p class="eyebrow">MENU HARI INI</p><h2 id="dailyRecipeTitle">Rekomendasi Masakan Hari Ini</h2><p class="muted">Paket bahan dari produk yang tersedia. Semua bahan digabung agar bisa checkout sekali.</p></div>
+            <span class="recipe-date" id="dailyRecipeDate"></span>
+          </div>
+          <div class="daily-recipe-grid" id="dailyRecipes"></div>
+        </section>
+        <div class="section-heading"><div><h2>Video yang mungkin kamu suka</h2><p class="muted">Konten populer dari kreator AgriSea.</p></div></div>
+        <div class="video-discovery-grid" id="exploreVideos"></div>
+      </div>
+    </section>
+
+    <!-- MARKETPLACE -->
+    <section class="page" id="page-marketplace">
+      <div class="container">
+        <div class="page-heading"><p class="eyebrow">BELANJA LANGSUNG DARI SUMBERNYA</p><h1>Marketplace</h1><p>Produk pilihan dari petani, nelayan, dan supplier Nusantara.</p></div>
+        <div class="market-toolbar"><input id="productSearch" class="search-input" type="search" aria-label="Cari produk" placeholder="⌕  Cari ikan, sayuran, buah, atau produk lainnya..."><select id="sortProducts" class="select-input" aria-label="Urutkan produk"><option value="default">Urutan: Rekomendasi</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="rating">Rating tertinggi</option></select></div>
+        <div class="filter-row" id="categoryFilters">
+          <button class="filter-chip active" data-filter="Semua">Semua</button><button class="filter-chip" data-filter="Hasil Laut">Hasil Laut</button><button class="filter-chip" data-filter="Sayuran">Sayuran</button><button class="filter-chip" data-filter="Buah">Buah</button><button class="filter-chip" data-filter="Bahan Pokok">Bahan Pokok</button><button class="filter-chip" data-filter="Rempah">Rempah</button>
+        </div>
+        <div class="market-result-line"><strong id="productResultCount">0 produk</strong><span class="muted small">Harga dalam Rupiah (IDR)</span></div>
+        <div class="product-grid" id="marketProducts"></div>
+      </div>
+    </section>
+
+    <!-- SEAFOOD AUCTION -->
+    <section class="page" id="page-auction">
+      <div class="container">
+        <section class="auction-hero">
+          <div class="auction-hero-copy">
+            <span class="hero-kicker">✦ LELANG HASIL LAUT AGRISEA</span>
+            <h1>Hasil laut segar,<br><em>harga terbaik dari Anda.</em></h1>
+            <p>Ajukan penawaran untuk hasil tangkapan pilihan langsung dari nelayan. Pantau harga tertinggi dan menangkan lot yang sesuai kebutuhanmu.</p>
+            <div class="hero-actions">
+              <button class="btn btn-green" data-auction-scroll="#auctionCatalog">Lihat Lot Aktif <span>↓</span></button>
+              <button class="btn btn-glass" data-page="marketplace">Jelajahi Marketplace</button>
+            </div>
+            <div class="hero-proof"><span>✓ Hasil tangkapan lokal</span><span>✓ Harga transparan</span><span>✓ Penawaran terbuka</span></div>
+          </div>
+          <aside class="auction-hero-stat"><span>LOT TERSEDIA</span><strong id="auctionLotCount">0</strong><small>Hasil laut pilihan</small></aside>
+        </section>
+
+        <section class="auction-notice" aria-label="Informasi lelang">
+          <span>ℹ</span><p><strong>Ketentuan Lelang :</strong> Penawaran berlaku dengan kelipatan Min- 10.0000,00 IDR. /
+        </section>
+
+        <section class="auction-catalog" id="auctionCatalog">
+          <div class="section-heading">
+            <div><p class="eyebrow">PENAWARAN TERBUKA</p><h2>Lot Lelang Hasil Laut</h2><p class="muted">Masukkan nominal lebih tinggi dari harga tertinggi saat ini untuk mengajukan penawaran.</p></div>
+            <button class="text-button" data-page="marketplace">Belanja langsung ↗</button>
+          </div>
+          <div class="market-toolbar auction-toolbar">
+            <input id="auctionSearch" class="search-input" type="search" aria-label="Cari hasil laut dalam lelang" placeholder="⌕  Cari ikan, udang, cumi...">
+            <select id="auctionSort" class="select-input" aria-label="Urutkan lot lelang">
+              <option value="ending">Urutkan: Segera berakhir</option>
+              <option value="price-low">Penawaran terendah</option>
+              <option value="price-high">Penawaran tertinggi</option>
+            </select>
+          </div>
+          <div class="filter-row auction-filters" id="auctionFilters" aria-label="Filter kategori lelang">
+            <button class="filter-chip active" data-auction-filter="Semua">Semua</button>
+            <button class="filter-chip" data-auction-filter="Ikan">Ikan</button>
+            <button class="filter-chip" data-auction-filter="Udang">Udang</button>
+            <button class="filter-chip" data-auction-filter="Cumi & Kerang">Cumi & Kerang</button>
+          </div>
+          <div class="market-result-line"><strong id="auctionResultCount">0 lot</strong><span class="muted small">Penawaran dalam Rupiah (IDR)</span></div>
+          <div class="auction-grid" id="auctionLots" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- WHOLESALE -->
+    <section class="page" id="page-wholesale">
+      <div class="wholesale-page">
+        <section class="wholesale-hero">
+          <div class="wholesale-hero-copy">
+            <span class="wholesale-kicker">✦ AGRISEA UNTUK USAHA</span>
+            <h1>Pangan segar dalam jumlah besar, <em>lebih hemat.</em></h1>
+            <p>Belanja kebutuhan restoran, catering, toko, dan usaha kuliner langsung dari supplier pilihan dengan harga grosir yang transparan.</p>
+            <div class="wholesale-actions">
+              <button class="btn wholesale-btn-primary" data-wholesale-scroll="#wholesaleCatalog">Lihat Produk Grosir <span>→</span></button>
+              <button class="btn wholesale-btn-secondary" data-wholesale-scroll="#wholesaleQuote">Minta Penawaran</button>
+            </div>
+            <div class="wholesale-hero-proof"><span><strong>500+</strong> supplier</span><span><strong>24 jam</strong> tanggapan</span><span><strong>Grade A</strong> terpilih</span></div>
+          </div>
+          <aside class="wholesale-hero-card">
+            <span>Program Grosir</span>
+            <strong>Hemat sampai 15%</strong>
+            <p>Harga khusus untuk pembelian rutin dan volume besar.</p>
+            <div class="wholesale-savings"><span>Belanja</span><b>Rp 5 Juta+</b></div>
+          </aside>
+        </section>
+
+        <div class="container wholesale-container">
+          <section class="wholesale-benefits" aria-label="Keuntungan belanja grosir">
+            <article><span>01</span><div><strong>Harga volume</strong><p>Semakin banyak jumlah pembelian, semakin baik penawaran yang tersedia.</p></div></article>
+            <article><span>02</span><div><strong>Pasokan teratur</strong><p>Pembelian mingguan dengan jadwal pengiriman yang dapat disesuaikan.</p></div></article>
+            <article><span>03</span><div><strong>Dukungan bisnis</strong><p>Tim AgriSea membantu memilih produk sesuai kebutuhan usaha Anda.</p></div></article>
+          </section>
+
+          <section class="wholesale-catalog" id="wholesaleCatalog">
+            <div class="section-heading">
+              <div><p class="eyebrow">KHUSUS PEMBELIAN BESAR</p><h2>Produk Grosir Pilihan</h2><p class="muted">Minimum pembelian 10 kg atau setara 10 satuan.</p></div>
+              <button class="text-button" data-page="marketplace">Belanja eceran ↗</button>
+            </div>
+            <div class="wholesale-grade-filter" id="wholesaleGradeFilter" aria-label="Filter grade grosir">
+              <button class="active" data-wholesale-grade="Semua">Semua Grade</button>
+              <button data-wholesale-grade="A">Grade A</button>
+              <button data-wholesale-grade="B">Grade B</button>
+              <button data-wholesale-grade="C">Grade C</button>
+            </div>
+            <div class="wholesale-grid" id="wholesaleProducts"></div>
+          </section>
+
+          <section class="wholesale-quote" id="wholesaleQuote">
+            <div class="wholesale-quote-copy">
+              <p class="eyebrow">PENAWARAN KHUSUS</p>
+              <h2>Butuh pasokan dalam skala lebih besar?</h2>
+              <p>Sampaikan kebutuhan Anda. Tim kami akan menyiapkan daftar harga, jadwal pengiriman, dan pilihan pengemasan.</p>
+              <ul><li>Harga disesuaikan dengan volume</li><li>Kontrak pasokan mingguan/bulanan</li><li>Pengiriman lintas kota di Jawa Timur</li></ul>
+            </div>
+            <form class="wholesale-quote-form" id="wholesaleQuoteForm">
+              <div class="wholesale-form-row"><label>Nama usaha<input name="businessName" required placeholder="Nama restoran atau toko"></label><label>Nomor WhatsApp<input name="phone" type="tel" required placeholder="08xxxxxxxxxx"></label></div>
+              <label>Produk yang dibutuhkan<input name="product" required placeholder="Contoh: Ikan kakap, sayuran, beras"></label>
+              <div class="wholesale-form-row"><label>Perkiraan volume<input name="volume" required placeholder="Contoh: 100 kg/bulan"></label><label>Kota tujuan<input name="city" required placeholder="Contoh: Surabaya"></label></div>
+              <button class="btn wholesale-btn-primary" type="submit">Kirim Permintaan Penawaran <span>→</span></button>
+              <small>Permintaan disimpan pada browser ini.</small>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- CART -->
+    <section class="page" id="page-cart">
+      <div class="container">
+        <div class="page-heading"><p class="eyebrow">PESANANMU</p><h1>Keranjang Belanja</h1><p>Periksa produk dan jumlah pesanan sebelum checkout.</p></div>
+        <div class="cart-layout"><div id="cartItems"></div><aside class="summary-card" id="cartSummary"></aside></div>
+      </div>
+    </section>
+
+    <!-- PAYMENT -->
+    <section class="page" id="page-payment">
+      <div class="container">
+        <div class="page-heading"><p class="eyebrow">PEMBAYARAN</p><h1>Selesaikan Pembayaran</h1><p>Ikuti langkah sesuai metode pembayaran yang kamu pilih.</p></div>
+        <div id="paymentContent"></div>
+      </div>
+    </section>
+
+    <!-- B2B -->
+    <section class="page" id="page-b2b">
+      <div class="agent-page">
+        <section class="agent-hero">
+          <div class="agent-hero-copy">
+            <span class="hero-kicker">✦ PARTNERSHIP AGRISEA</span>
+            <h1>Belanja Lebih Besar.<br><em>Tumbuh Lebih Cepat.</em></h1>
+            <p id="b2bWelcome">Halaman Agen membantu restoran, hotel, catering, dan UMKM mendapatkan pasokan pangan berkualitas dengan harga grosir, MOQ, penawaran khusus, dan pemesanan berulang.</p>
+            <div class="hero-actions">
+              <button class="btn btn-green" data-page="wholesale">Lihat Harga Grosir <span>→</span></button>
+              <button class="btn btn-glass" data-wholesale-scroll="#b2bQuoteForm">Ajukan Penawaran</button>
+            </div>
+            <div class="hero-proof"><span>✓ Harga bertingkat</span><span>✓ Pasokan terjadwal</span><span>✓ Prioritas Agen</span></div>
+          </div>
+        </section>
+        <div class="container agent-content">
+        <div class="agent-section-heading"><div><p class="eyebrow">DASHBOARD AGEN</p><h2>Ringkasan Usaha</h2></div></div>
+        <div class="b2b-status-banner" id="b2bStatusBanner"><div><span>Status Verifikasi</span><strong>Menunggu verifikasi admin</strong></div><button class="btn btn-light" data-page="marketplace">Lihat Katalog Grosir</button></div>
+        <div class="profile-stats"><div><strong id="b2bOrderCount">0</strong><span>Pesanan bisnis</span></div><div><strong id="b2bSpendCount">Rp 0</strong><span>Total pembelian</span></div><div><strong id="b2bRepeatCount">0</strong><span>Pemesanan berulang</span></div></div>
+        <div class="profile-columns"><section class="panel"><h3>Profil Usaha</h3><div id="b2bProfileDetails" class="activity-list"></div></section><section class="panel"><h3>Permintaan Penawaran</h3><form id="b2bQuoteForm" class="stack-form"><label>Produk & volume<textarea name="request" required rows="3" placeholder="Contoh: Ikan tuna 50 kg, Sayuran 30 kg"></textarea></label><label>Catatan negosiasi<input name="notes" placeholder="Jadwal pengiriman atau target harga"></label><button class="btn btn-green" type="submit">Kirim Permintaan</button></form></section></div>
+        <section class="panel customer-orders"><h3>Riwayat Pembelian Agen</h3><div id="b2bOrderList" class="activity-list"></div></section>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="page" id="page-profile">
+      <div class="container">
+        <div class="page-heading"><p class="eyebrow">DASHBOARD PEMBELI</p><h1>Dashboard Pembeli</h1><p>Pantau pesanan, aktivitas, dan preferensi belanja Anda.</p></div>
+        <div class="profile-hero"><div class="profile-avatar">A</div><div class="profile-main"><h2>Pengguna AgriSea</h2><p>@pengguna_agrisea · Pembeli</p><span class="verified-label">✓ Anggota komunitas AgriSea</span></div><button class="btn btn-light" id="editProfileBtn">Edit Profil</button></div>
+        <div class="profile-stats"><div><strong id="profileCartCount">0</strong><span>Item keranjang</span></div><div><strong id="profileLikedCount">0</strong><span>Video disukai</span></div><div><strong id="profileOrderCount">0</strong><span>Riwayat pesanan</span></div></div>
+        <div class="profile-columns"><section class="panel"><h3>Preferensi Kategori</h3><p class="muted small">Kategori akan menyesuaikan aktivitas interaksimu.</p><div id="preferenceList" class="preference-list"></div></section><section class="panel"><h3>Aktivitas Terbaru</h3><div id="profileActivity" class="activity-list"></div></section></div>
+        <section class="panel customer-orders"><h3>Riwayat Pesanan</h3><div id="customerOrderList" class="activity-list"></div></section>
+        <div class="profile-shortcuts"><button data-page="login-seller">Masuk sebagai Seller →</button><button data-page="login-admin">Masuk sebagai Admin →</button></div>
+      </div>
+    </section>
+
+    <!-- ROLE-SPECIFIC ACCOUNT PAGES -->
+    <section class="page" id="page-login-customer">
+      <div class="container">
+        <div class="page-heading"><p class="eyebrow">AKUN PEMBELI</p><h1>Login Pembeli</h1><p>Masuk untuk melihat dashboard dan riwayat pesanan pembeli.</p></div>
+        <div class="login-card"><form class="stack-form" data-login-form="customer">
+          <label>Email<input name="email" type="email" autocomplete="email" placeholder="nama@email.com" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required></label>
+          <button class="btn btn-green" type="submit">Masuk ke Dashboard Pembeli</button>
+        </form><p class="signup-prompt">Belum punya akun? <button data-page="register-customer">Daftarkan akun pembeli</button></p><p class="local-mode-note">Akun dan sesi tersimpan hanya di browser ini.</p></div>
+        <div class="login-role-links"><strong>Login sebagai peran lain</strong><button data-page="login-seller">Seller</button><button data-page="login-admin">Admin</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-login-b2b">
+      <div class="auth-agent-page">
+        <section class="auth-agent-hero">
+          <div class="auth-agent-copy">
+            <span class="hero-kicker">✦ AKUN USAHA AGRISEA</span>
+            <h1>Solusi Pasokan<br><em>untuk Mitra Agen.</em></h1>
+            <p>Masuk sebagai Agen untuk mendapatkan harga grosir bertingkat, memesan dalam jumlah besar, mengajukan penawaran harga, memantau pengiriman, dan membuat pemesanan berulang.</p>
+            <div class="hero-proof"><span>✓ Katalog grosir</span><span>✓ MOQ & harga volume</span><span>✓ Pasokan terjadwal</span></div>
+          </div>
+        </section>
+        <div class="container auth-agent-content">
+        <div class="page-heading"><p class="eyebrow">AKUN BISNIS</p><h1>Login Agen</h1><p>Masuk untuk mengakses harga grosir setelah verifikasi admin.</p></div>
+        <div class="login-card"><form class="stack-form" data-login-form="b2b">
+          <label>Email usaha<input name="email" type="email" autocomplete="email" placeholder="usaha@email.com" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required></label>
+          <button class="btn btn-green" type="submit">Masuk sebagai Agen</button>
+        </form><p class="signup-prompt">Belum terdaftar? <button data-page="register-b2b">Daftarkan usaha</button></p><p class="local-mode-note">Akun dan sesi tersimpan hanya di browser ini.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-register-b2b">
+      <div class="container">
+        <div class="page-heading"><p class="eyebrow">VERIFIKASI USAHA</p><h1>Daftar Agen</h1><p>Lengkapi profil bisnis untuk mengajukan akses harga grosir.</p></div>
+        <div class="login-card">        <form class="stack-form" data-register-form="b2b" id="b2bRegisterForm" novalidate>
+          <label>Nama usaha<input name="businessName" placeholder="Nama restoran, hotel, atau catering"></label>
+          <label>Nama pemilik<input name="ownerName"></label>
+          <label>Jenis usaha<select name="businessType"><option>Restoran</option><option>Hotel</option><option>Catering</option><option>UMKM F&amp;B</option><option>Pengusaha Kuliner</option></select></label>
+          <label>Alamat usaha<textarea name="businessAddress" rows="2"></textarea></label>
+          <label>Nomor telepon<input name="phone" type="tel" placeholder="08xxxxxxxxxx"></label>
+          <label>Email usaha<input name="email" type="email" autocomplete="email"></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password"></label>
+          <button class="btn btn-green" type="submit">Ajukan Verifikasi Agen</button>
+        </form><p class="local-mode-note">Data akun tersimpan pada browser ini.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-login-seller">
+      <div class="container">
+        <div class="page-heading"><p class="eyebrow">AKUN MITRA AGRISEA</p><h1>Login Seller</h1><p>Kelola produk toko dan pantau pesanan yang terkait dengan toko Anda.</p></div>
+        <div class="login-card"><form class="stack-form" data-login-form="seller">
+          <label>Email<input name="email" type="email" autocomplete="email" placeholder="toko@email.com" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required></label>
+          <button class="btn btn-green" type="submit">Masuk ke Dashboard Seller</button>
+        </form><p class="signup-prompt">Belum punya akun? <button data-page="register-seller">Daftarkan toko</button></p><p class="local-mode-note">Akun dan sesi tersimpan hanya di browser ini.</p></div>
+        <div class="login-role-links"><strong>Login sebagai peran lain</strong><button data-page="login-customer">Pembeli</button><button data-page="login-admin">Admin</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-login-admin">
+      <div class="container">
+        <div class="page-heading"><p class="eyebrow">ADMINISTRATOR</p><h1>Login Admin</h1><p>Masuk untuk memvalidasi produk dan mengelola platform.</p></div>
+        <div class="login-card"><form class="stack-form" data-login-form="admin">
+          <label>Email<input name="email" type="email" autocomplete="username" placeholder="admin@agrisea.id" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required></label>
+          <button class="btn btn-primary" type="submit">Masuk ke Dashboard Admin</button>
+        </form><p class="local-mode-note">Akun administrator tersimpan hanya pada browser ini.</p><p class="signup-prompt"><button data-page="register-admin">Buat akun administrator lokal</button></p></div>
+        <div class="login-role-links"><strong>Login sebagai peran lain</strong><button data-page="login-customer">Pembeli</button><button data-page="login-seller">Seller</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-register-admin">
+      <div class="container">
+        <div class="page-heading"><p class="eyebrow">ADMINISTRATOR</p><h1>Buat Akun Administrator</h1><p>Akun ini hanya berlaku pada browser dan perangkat tempat data disimpan.</p></div>
+        <div class="login-card">
+          <form class="stack-form" data-register-form="admin" novalidate>
+            <label>Nama administrator<input name="name" autocomplete="name" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+            <label>Ulangi password<input name="confirmPassword" type="password" autocomplete="new-password" required></label>
+            <button class="btn btn-primary" type="submit">Buat Akun Administrator</button>
+          </form>
+          <p class="local-mode-note">Jangan gunakan kata sandi penting. Informasi akun disimpan pada browser ini.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-register-customer">
+      <div class="container">
+        <div class="page-heading"><p class="eyebrow">AKUN PEMBELI BARU</p><h1>Daftar Pembeli</h1><p>Buat akun untuk berbelanja dan mengelola profil AgriSea.</p></div>
+        <div class="login-card"><form class="stack-form" data-register-form="customer" novalidate>
+          <label>Nama lengkap<input name="name" autocomplete="name" placeholder="Nama lengkap"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" placeholder="nama@email.com"></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter"></label>
+          <label>Ulangi password<input name="confirmPassword" type="password" autocomplete="new-password" placeholder="Masukkan ulang kata sandi"></label>
+          <button class="btn btn-green" type="submit">Daftarkan Akun Pembeli</button>
+        </form><p class="local-mode-note">Pendaftaran disimpan pada browser ini.</p></div>
+        <div class="login-role-links"><span>Sudah punya akun?</span><button data-page="login-customer">Login Pembeli</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-register-seller">
+      <div class="container">
+        <div class="page-heading"><p class="eyebrow">MITRA BARU AGRISEA</p><h1>Daftar Seller</h1><p>Daftarkan toko untuk mengajukan produk dan mengelola katalog.</p></div>
+        <div class="login-card"><form class="stack-form" data-register-form="seller" novalidate>
+          <label>Nama toko<input name="storeName" autocomplete="organization" placeholder="Contoh: Tani Makmur"></label>
+          <label>Jenis mitra<select name="partnerType"><option>Petani</option><option>Nelayan</option></select></label>
+          <label>Nomor telepon<input name="phone" type="tel" placeholder="08xxxxxxxxxx"></label>
+          <label>Alamat / lokasi usaha<textarea name="address" rows="2" placeholder="Alamat lengkap dan lokasi produk"></textarea></label>
+          <label>Jenis produk<input name="partnerProducts" placeholder="Contoh: Ikan kakap, udang"></label>
+          <label>Kapasitas produksi/tangkapan<input name="capacity" placeholder="Contoh: 500 kg/bulan"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" placeholder="toko@email.com"></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter"></label>
+          <label>Ulangi password<input name="confirmPassword" type="password" autocomplete="new-password" placeholder="Masukkan ulang kata sandi"></label>
+          <button class="btn btn-green" type="submit">Daftarkan Toko</button>
+        </form><p class="local-mode-note">Pendaftaran disimpan pada browser ini.</p></div>
+        <div class="login-role-links"><span>Sudah punya akun?</span><button data-page="login-seller">Login Seller</button></div>
+      </div>
+    </section>
+
+    <!-- SELLER -->
+    <section class="page" id="page-seller">
+      <div class="container">
+        <div class="page-heading"><p class="eyebrow">DASHBOARD MITRA</p><h1>Dashboard Seller</h1><p id="sellerWelcome">Kelola katalog dan pantau performa toko Anda.</p></div>
+        <div class="dashboard-stats"><div class="dash-stat"><span>Produk toko saya</span><strong id="sellerProductCount">0</strong></div><div class="dash-stat"><span>Pesanan toko saya</span><strong id="sellerOrderCount">0</strong></div><div class="dash-stat"><span>Omzet toko saya</span><strong id="sellerRevenue">Rp 0</strong></div></div>
+        <div class="dashboard-stats seller-secondary-stats"><div class="dash-stat"><span>Pesanan berstatus diproses</span><strong id="sellerProcessingCount">0</strong></div><div class="dash-stat"><span>Pesanan selesai</span><strong id="sellerCompletedCount">0</strong></div><div class="dash-stat"><span>Produk stok menipis</span><strong id="sellerLowStockCount">0</strong></div></div>
+        <div class="seller-grid"><section class="panel"><div class="panel-heading"><h3>Tambah atau Edit Produk</h3><span class="seller-catalog-tag">KATALOG TOKO</span></div><form id="sellerProductForm" class="stack-form"><input type="hidden" id="sellerProductId"><label>Nama produk<input required id="sellerProductName" placeholder="Contoh: Ikan Tuna Segar"></label><label>Kategori<select id="sellerProductCategory"><option>Hasil Laut</option><option>Sayuran</option><option>Buah</option><option>Bahan Pokok</option><option>Rempah</option></select></label><label>Grade produk<select id="sellerProductGrade"><option value="A">Grade A - Pilihan terbaik</option><option value="B">Grade B - Standar</option><option value="C">Grade C - Ekonomis</option></select></label><label>Harga eceran (Rp)<input required min="1" type="number" id="sellerProductPrice" placeholder="65000"></label><div class="seller-tier-row"><label>Harga grosir 5–19 kg<input required min="1" type="number" id="sellerWholesaleTier2" placeholder="60000"></label><label>Harga grosir 20–49 kg<input required min="1" type="number" id="sellerWholesaleTier3" placeholder="56000"></label></div><label>Minimum order quantity (MOQ)<input required min="1" type="number" id="sellerProductMoq" value="5"></label><label>Jumlah stok<input required min="0" type="number" id="sellerProductStock" value="10"></label><label>Satuan<input required id="sellerProductUnit" placeholder="kg / ikat / pcs"></label><label>Lokasi supplier<input id="sellerProductLocation" placeholder="Kota, Provinsi"></label><label>Tanggal panen/tangkapan<input id="sellerProductHarvestDate" type="date"></label><label>Kondisi kesegaran<input id="sellerProductFreshness" placeholder="Segar, mata bening, suhu 4°C"></label><label>Foto produk<input id="sellerProductImage" type="file" accept="image/*"></label><label>Video produk (opsional)<input id="sellerProductVideo" type="file" accept="video/mp4,video/webm"></label><p class="form-note">Produk baru atau yang diubah akan masuk antrean validasi admin dan belum tampil di marketplace.</p><button class="btn btn-green" type="submit">Ajukan Produk</button></form><p class="form-note" id="sellerFormNotice">Status validasi produk diperbarui langsung pada dashboard.</p></section><section class="panel"><h3>Daftar Produk Toko</h3><div id="sellerProductList" class="seller-product-list" aria-live="polite"></div><h3 class="seller-orders-title">Pesanan Masuk</h3><div id="sellerOrderList" class="seller-product-list"></div></section></div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section class="page" id="page-admin">
+      <div class="admin-shell">
+        <aside class="admin-sidebar" id="adminSidebar">
+          <div class="admin-brand"><img data-image-asset="logo" alt="AgriSea"><button class="admin-collapse" id="adminCollapseBtn" type="button" aria-label="Perkecil sidebar">‹</button></div>
+          <nav class="admin-nav" aria-label="Navigasi admin">
+            <button class="active" data-admin-view="dashboard"><span class="admin-nav-icon">⌂</span><span>Dashboard</span></button>
+            <button data-admin-view="partners"><span class="admin-nav-icon">♙</span><span>Manajemen Mitra</span></button>
+            <button data-admin-view="products"><span class="admin-nav-icon">▦</span><span>Manajemen Produk</span></button>
+            <button data-admin-view="categories"><span class="admin-nav-icon">◫</span><span>Manajemen Kategori</span></button>
+            <button data-admin-view="orders"><span class="admin-nav-icon">▤</span><span>Manajemen Pesanan</span></button>
+            <button data-admin-view="transactions"><span class="admin-nav-icon">⇄</span><span>Transaksi & Pembayaran</span></button>
+            <button data-admin-view="b2b"><span class="admin-nav-icon">◇</span><span>Verifikasi Agen</span></button>
+            <button data-admin-view="qc"><span class="admin-nav-icon">✓</span><span>Quality Control</span></button>
+            <button data-admin-view="reports"><span class="admin-nav-icon">⌁</span><span>Laporan Penjualan</span></button>
+            <button data-admin-view="settings"><span class="admin-nav-icon">⚙</span><span>Pengaturan</span></button>
+          </nav>
+          <button class="admin-logout" data-logout="true"><span class="admin-nav-icon">↪</span><span>Keluar</span></button>
+        </aside>
+
+        <div class="admin-main">
+          <header class="admin-header">
+            <button class="admin-mobile-menu" id="adminMobileMenu" type="button" aria-label="Buka menu admin">☰</button>
+            <div><p class="admin-header-eyebrow">PLATFORM CONTROL</p><h1 id="adminHeaderTitle">Dashboard Admin</h1></div>
+            <label class="admin-global-search"><span>⌕</span><input id="adminGlobalSearch" type="search" placeholder="Cari mitra, produk, pesanan..."></label>
+            <button class="admin-notification" id="adminNotificationBtn" type="button" aria-label="Notifikasi">♢<b id="adminNotificationCount">3</b></button>
+            <div class="admin-profile"><div class="admin-avatar">AA</div><div><strong>Admin AgriSea</strong><small id="adminCurrentDate">Wednesday, 19 Nov 2026</small></div></div>
+          </header>
+
+          <main class="admin-content">
+            <section class="admin-view active" id="admin-view-dashboard">
+              <div class="admin-welcome"><div><p class="eyebrow">RINGKASAN HARI INI</p><h2>Selamat datang kembali, Admin</h2></div><button class="admin-primary-btn" data-admin-view-trigger="reports">Lihat Laporan →</button></div>
+              <div class="admin-stat-grid" id="adminStatGrid"></div>
+              <div class="admin-chart-grid">
+                <section class="admin-panel"><div class="admin-panel-head"><div><p class="eyebrow">PERFORMA PENJUALAN</p><h3>Analisis Penjualan</h3></div><div class="admin-period-tabs" id="salesPeriodTabs"><button class="active" data-sales-period="daily">Harian</button><button data-sales-period="weekly">Mingguan</button><button data-sales-period="monthly">Bulanan</button></div></div><div class="admin-chart-legend"><span><i class="b2c"></i>Customer</span><span><i class="b2b"></i>Agen</span></div><div class="admin-line-chart" id="salesLineChart"></div></section>
+                <section class="admin-panel category-chart-panel"><div class="admin-panel-head"><div><p class="eyebrow">DISTRIBUSI</p><h3>Kategori Produk</h3></div></div><div class="category-chart" id="categoryChart"></div></section>
+              </div>
+              <div class="admin-bottom-grid">
+                <section class="admin-panel"><div class="admin-panel-head"><div><p class="eyebrow">AKTIVITAS TERBARU</p><h3>Pesanan Terbaru</h3></div><button class="admin-text-btn" data-admin-view-trigger="orders">Lihat semua</button></div><div id="adminRecentOrders"></div></section>
+                <section class="admin-panel"><div class="admin-panel-head"><div><p class="eyebrow">PERLU TINDAKAN</p><h3>Verifikasi Agen</h3></div><button class="admin-text-btn" data-admin-view-trigger="b2b">Kelola</button></div><div id="adminPendingB2B"></div></section>
+              </div>
+            </section>
+
+            <section class="admin-view" id="admin-view-partners"><div class="admin-view-head"><div><p class="eyebrow">MANAJEMEN DATA</p><h2>Mitra AgriSea</h2></div><button class="admin-primary-btn" id="adminAddPartnerBtn">＋ Tambah Mitra</button></div><div class="admin-toolbar"><label class="admin-table-search"><span>⌕</span><input id="partnerSearch" type="search" placeholder="Cari nama mitra"></label><select id="partnerTypeFilter"><option value="Semua">Semua jenis</option><option value="Petani">Petani</option><option value="Nelayan">Nelayan</option></select><select id="partnerStatusFilter"><option value="Semua">Semua status</option><option value="Terverifikasi">Terverifikasi</option><option value="Menunggu">Menunggu</option><option value="Ditolak">Ditolak</option></select></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>ID Mitra</th><th>Nama Mitra</th><th>Jenis</th><th>Lokasi</th><th>Produk</th><th>Pendaftaran</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="partnerTableBody"></tbody></table></div></section>
+
+            <section class="admin-view" id="admin-view-products"><div class="admin-view-head"><div><p class="eyebrow">KATALOG MARKETPLACE</p><h2>Manajemen Produk</h2></div><button class="admin-primary-btn" id="adminAddProductBtn">＋ Tambah Produk</button></div><div class="admin-toolbar"><label class="admin-table-search"><span>⌕</span><input id="adminProductSearch" type="search" placeholder="Cari produk atau supplier"></label><select id="adminProductCategoryFilter"><option value="Semua">Semua kategori</option><option>Hasil Laut</option><option>Sayuran</option><option>Buah</option><option>Bahan Pokok</option><option>Rempah</option></select></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Produk</th><th>Kategori</th><th>Supplier</th><th>Harga Eceran</th><th>Harga Grosir</th><th>Stok</th><th>QC</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="adminProductTableBody"></tbody></table></div></section>
+
+            <section class="admin-view" id="admin-view-categories"><div class="admin-view-head"><div><p class="eyebrow">ORGANISASI KATALOG</p><h2>Manajemen Kategori</h2></div><button class="admin-primary-btn" id="adminAddCategoryBtn">＋ Tambah Kategori</button></div><div class="admin-category-grid" id="adminCategoryGrid"></div></section>
+
+            <section class="admin-view" id="admin-view-orders"><div class="admin-view-head"><div><p class="eyebrow">TRANSAKSI CUSTOMER</p><h2>Manajemen Pesanan</h2></div></div><div class="admin-toolbar" id="orderStatusFilters"><button class="admin-filter-pill active" data-order-status="Semua">Semua</button><button class="admin-filter-pill" data-order-status="Menunggu Pembayaran">Menunggu pembayaran</button><button class="admin-filter-pill" data-order-status="Pembayaran Berhasil">Pembayaran berhasil</button><button class="admin-filter-pill" data-order-status="Sedang Diproses">Diproses</button><button class="admin-filter-pill" data-order-status="Dalam Pengiriman">Pengiriman</button><button class="admin-filter-pill" data-order-status="Selesai">Selesai</button><button class="admin-filter-pill" data-order-status="Dibatalkan">Dibatalkan</button></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>ID Pesanan</th><th>Customer</th><th>Jenis</th><th>Produk</th><th>Jumlah</th><th>Total</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="adminOrderTableBody"></tbody></table></div></section>
+
+            <section class="admin-view" id="admin-view-transactions"><div class="admin-view-head"><div><p class="eyebrow">KEUANGAN PLATFORM</p><h2>Transaksi & Pembayaran</h2></div></div><div class="admin-finance-cards" id="adminFinanceCards"></div><div class="admin-panel"><div class="admin-panel-head"><h3>Riwayat Pembayaran</h3></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>ID Transaksi</th><th>Pesanan</th><th>Metode</th><th>Nilai</th><th>Komisi</th><th>Status</th><th>Tanggal</th></tr></thead><tbody id="adminTransactionTableBody"></tbody></table></div></div></section>
+
+            <section class="admin-view" id="admin-view-b2b">
+              <div class="admin-view-head"><div><p class="eyebrow">VERIFIKASI CUSTOMER BISNIS</p><h2>Verifikasi Agen</h2></div><span class="admin-view-badge" id="b2bVerificationCount">0 menunggu</span></div>
+              <div class="agent-verification-summary" id="agentVerificationSummary"></div>
+              <div class="admin-toolbar agent-verification-toolbar">
+                <label class="admin-table-search"><span>⌕</span><input id="b2bSearch" type="search" placeholder="Cari nama usaha atau pemilik"></label>
+                <select id="b2bStatusFilter" aria-label="Filter status verifikasi Agen"><option value="Semua">Semua status</option><option value="Menunggu">Menunggu</option><option value="Terverifikasi">Terverifikasi</option><option value="Perlu Perbaikan">Perlu perbaikan</option><option value="Ditolak">Ditolak</option></select>
+              </div>
+              <div class="admin-b2b-grid" id="adminB2BGrid"></div>
+            </section>
+
+            <section class="admin-view" id="admin-view-qc">            <div class="admin-view-head"><div><p class="eyebrow">QUALITY ASSURANCE</p><h2>Quality Control Produk</h2></div><span class="admin-view-badge" id="productQcPendingCount" aria-live="polite">0 menunggu</span></div><div class="admin-toolbar"><select id="qcStatusFilter"><option value="Semua">Semua status QC</option><option value="Menunggu Pemeriksaan">Menunggu pemeriksaan</option><option value="Lolos QC">Lolos QC</option><option value="Tidak Lolos QC">Tidak lolos QC</option></select></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Produk</th><th>Mitra</th><th>Kategori</th><th>Tanggal Panen/Tangkapan</th><th>Kondisi</th><th>Status QC</th><th>Aksi</th></tr></thead><tbody id="qcTableBody"></tbody></table></div></section>
+
+            <section class="admin-view" id="admin-view-reports"><div class="admin-view-head"><div><p class="eyebrow">ANALISIS BISNIS</p><h2>Laporan Penjualan & Komisi</h2></div><button class="admin-primary-btn" id="exportReportBtn">⇩ Ekspor CSV</button></div><div class="admin-toolbar"><select id="reportPeriod"><option value="daily">Harian</option><option value="weekly">Mingguan</option><option value="monthly" selected>Bulanan</option><option value="yearly">Tahunan</option></select></div><div class="admin-finance-cards" id="adminReportCards"></div><div class="admin-chart-grid"><section class="admin-panel"><div class="admin-panel-head"><h3>Pertumbuhan Penjualan</h3></div><div class="admin-bar-chart" id="adminReportChart"></div></section><section class="admin-panel"><div class="admin-panel-head"><h3>Produk Terlaris</h3></div><div id="adminTopProducts"></div></section></div></section>
+
+            <section class="admin-view" id="admin-view-settings"><div class="admin-view-head"><div><p class="eyebrow">KONFIGURASI PLATFORM</p><h2>Pengaturan Admin</h2></div></div><form class="admin-settings-grid" id="adminSettingsForm"><section class="admin-panel"><h3>Profil Platform</h3><label>Nama administrator<input name="adminName" value="Admin AgriSea"></label><label>Email administrator<input name="adminEmail" type="email" value=""></label></section><section class="admin-panel"><h3>Komisi Marketplace</h3><label>Persentase komisi (%)<input name="commission" type="number" min="0" max="100" value="5"></label><label>Status transaksi baru<select name="orderStatus"><option>Menunggu Pembayaran</option><option>Pembayaran Berhasil</option><option>Sedang Diproses</option></select></section><section class="admin-panel admin-settings-wide"><h3>Operasional</h3><label class="admin-check"><input name="notifications" type="checkbox" checked><span>Aktifkan notifikasi verifikasi baru</span></label>            <label class="admin-check"><input name="b2bOnly" type="checkbox" checked><span>Harga grosir hanya untuk Agen terverifikasi</span></label><button class="admin-primary-btn" type="submit">Simpan Pengaturan</button></section></form></section>
+          </main>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand-block"><img class="footer-logo" data-image-asset="logo" alt="AgriSea"><p>Menghubungkan sumber pangan Nusantara.</p></div>
+    <div class="footer-contact">
+      <p class="footer-contact-title">Hubungi Kami</p>
+      <a class="footer-contact-item" href="https://www.instagram.com/agrisea.id" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span><small>Instagram</small>@agrisea.id</span></a>
+      <a class="footer-contact-item" href="https://www.tiktok.com/@agrisea.id" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><small>TikTok</small>agrisea.id</span></a>
+      <span class="footer-contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><small>Email</small>Agrisea.id</span></span>
+    </div>
+    <small class="footer-copy">© 2026 AgriSea</small>
+  </footer>
+
+  <!-- ADMIN CRUD MODALS -->
+  <div class="modal-backdrop" id="adminPartnerModal" aria-hidden="true"><div class="modal-card admin-crud-modal" role="dialog" aria-modal="true"><button class="modal-close" data-close-modal aria-label="Tutup">×</button><p class="eyebrow">DATA MITRA</p><h2 id="adminPartnerModalTitle">Tambah Mitra</h2><form id="adminPartnerForm" class="stack-form"><input type="hidden" name="id"><label>Nama mitra<input name="name" required></label><div class="admin-form-row"><label>Jenis mitra<select name="type"><option>Petani</option><option>Nelayan</option></select></label><label>Lokasi<input name="location" required></label></div><label>Produk yang dijual<input name="products" required placeholder="Tomat, sayuran"></label><label>Status verifikasi<select name="status"><option>Menunggu</option><option>Terverifikasi</option><option>Ditolak</option></select></label><button class="btn btn-green" type="submit">Simpan Mitra</button></form></div></div>
+  <div class="modal-backdrop" id="adminProductModal" aria-hidden="true"><div class="modal-card admin-crud-modal" role="dialog" aria-modal="true"><button class="modal-close" data-close-modal aria-label="Tutup">×</button><p class="eyebrow">KATALOG PRODUK</p><h2 id="adminProductModalTitle">Tambah Produk</h2><form id="adminProductForm" class="stack-form"><input type="hidden" name="id"><label>Nama produk<input name="name" required></label><div class="admin-form-row"><label>Kategori<select name="category"><option>Hasil Laut</option><option>Sayuran</option><option>Buah</option><option>Bahan Pokok</option><option>Rempah</option></select></label><label>Nama supplier<input name="supplier" required></label></div><div class="admin-form-row"><label>Harga eceran<input name="retailPrice" type="number" min="1" required></label><label>Harga grosir<input name="wholesalePrice" type="number" min="1" required></label></div><div class="admin-form-row"><label>Stok tersedia<input name="stock" type="number" min="0" required></label><label>Satuan<input name="unit" required placeholder="kg"></label></div><button class="btn btn-green" type="submit">Simpan Produk</button></form></div></div>
+  <div class="modal-backdrop" id="adminDetailModal" aria-hidden="true"><div class="modal-card admin-detail-modal" role="dialog" aria-modal="true"><button class="modal-close" data-close-modal aria-label="Tutup">×</button><div id="adminDetailContent"></div></div></div>
+  <div class="modal-backdrop" id="adminConfirmModal" aria-hidden="true"><div class="modal-card admin-confirm-modal" role="dialog" aria-modal="true"><button class="modal-close" data-close-modal aria-label="Tutup">×</button><div class="admin-confirm-icon">!</div><h2>Konfirmasi tindakan</h2><p id="adminConfirmText">Apakah Anda yakin?</p><div class="admin-confirm-actions"><button class="admin-secondary-btn" data-close-modal>Batal</button><button class="admin-danger-btn" id="adminConfirmAction">Konfirmasi</button></div></div></div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true"><div class="modal-card" role="dialog" aria-modal="true" aria-label="Detail produk"><button class="modal-close" data-close-modal aria-label="Tutup detail produk">×</button><div id="productModalContent"></div></div></div>
+  <!-- VIDEO DETAIL MODAL -->
+  <div class="modal-backdrop" id="videoPlayerModal" aria-hidden="true"><div class="modal-card video-player-modal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle"><button class="modal-close" data-close-modal aria-label="Tutup video">×</button><div class="video-player-layout"><video id="feedVideo" playsinline muted controls preload="metadata"></video><div class="video-player-info"><p class="eyebrow" id="videoModalCategory"></p><h2 id="videoModalTitle" class="video-modal-title">Video produk</h2><p id="videoCaption" class="video-modal-caption"></p><div class="tagged-product" id="taggedProduct"></div><div class="video-modal-actions"><button class="feed-action" id="likeBtn"><span>♡</span><small id="likeCount">0</small></button><button class="feed-action" id="commentBtn"><span>▢</span><small>Komentar</small></button><button class="feed-action" id="shareBtn"><span>↗</span><small>Bagikan</small></button><button class="feed-action" id="soundBtn"><span>♪</span><small>Suara</small></button></div></div></div></div></div>
+  <!-- VIDEO UPLOAD MODAL -->
+  <div class="modal-backdrop" id="videoUploadModal" aria-hidden="true">
+    <div class="modal-card video-upload-modal" role="dialog" aria-modal="true" aria-labelledby="videoUploadTitle">
+      <button class="modal-close" data-close-modal aria-label="Tutup form unggah">×</button>
+      <p class="eyebrow">KONTEN KOMUNITAS</p>
+      <h2 id="videoUploadTitle">Unggah Resep atau Review</h2>
+      <form id="videoUploadForm" class="stack-form">
+        <label>Jenis konten<select id="videoUploadType" required><option value="Resep">Resep</option><option value="Review">Review produk</option></select></label>
+        <label>Judul/keterangan<input id="videoUploadCaption" required maxlength="160" placeholder="Contoh: Resep ikan bakar rumahan"></label>
+        <label>Kategori<select id="videoUploadCategory"><option>Hasil Laut</option><option>Sayuran</option><option>Buah</option><option>Bahan Pokok</option><option>Rempah</option></select></label>
+        <label>File video<input id="videoUploadFile" type="file" accept="video/mp4,video/webm" required></label>
+        <button class="btn btn-green" type="submit">Unggah ke Katalog Video</button>
+      </form>
+    </div>
+  </div>
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true"><div class="modal-card checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><button class="modal-close" data-close-modal aria-label="Tutup checkout">×</button><p class="eyebrow">CHECKOUT</p><h2 id="checkoutTitle">Informasi Pengiriman</h2><form id="checkoutForm" class="stack-form"><label>Nama penerima<input required id="checkoutName" autocomplete="name" placeholder="Nama lengkap"></label><label>Nomor telepon<input required id="checkoutPhone" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></label><label>Alamat lengkap<textarea required id="checkoutAddress" autocomplete="street-address" rows="3" placeholder="Jalan, kecamatan, kota, kode pos"></textarea></label><label>Pilih pengiriman<select id="checkoutShipping"><option value="Regular" data-cost="25000">Regular · estimasi 1–2 hari</option><option value="Express" data-cost="45000">Express · estimasi hari yang sama</option><option value="Ambil sendiri" data-cost="0">Ambil sendiri · gratis</option></select></label><label>Metode pembayaran<select id="checkoutPayment" required><optgroup label="Transfer Bank (Virtual Account)"><option value="bca">BCA Virtual Account</option><option value="mandiri">Mandiri Virtual Account</option><option value="bri">BRI Virtual Account</option><option value="bni">BNI Virtual Account</option></optgroup><optgroup label="QRIS &amp; E-Wallet"><option value="qris">QRIS (semua e-wallet &amp; m-banking)</option><option value="gopay">GoPay</option><option value="ovo">OVO</option><option value="dana">DANA</option><option value="shopeepay">ShopeePay</option></optgroup><optgroup label="Lainnya"><option value="cod">Bayar di Tempat (COD)</option></optgroup></select></label><div id="checkoutTotal" class="checkout-total"></div><button class="btn btn-green" type="submit" id="checkoutSubmit">Buat Pesanan &amp; Lanjut Bayar</button></form></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="image-assets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
